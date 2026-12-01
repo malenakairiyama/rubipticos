@@ -41,6 +41,11 @@
             <%# TODO: ruta de Tabla de posiciones %>
             <li class="nav-item"><a class="nav-link" href="#">Tabla de posiciones</a></li>
             <li class="nav-item"><%= link_to "Cómo se juega", how_to_play_path, class: "nav-link" %></li>
+            <% if current_player %>
+              <li class="nav-item"><span class="navbar-text ms-md-2" id="current-player">Hola, <%= current_player.name %></span></li>
+            <% else %>
+              <li class="nav-item"><%= link_to "Elegir nombre", new_player_path, class: "nav-link" %></li>
+            <% end %>
           </ul>
         </div>
       </div>

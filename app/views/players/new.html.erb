@@ -1,0 +1,38 @@
+<% content_for :title, "Elegí tu nombre · Rubípticos" %>
+
+<div class="row justify-content-center">
+  <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+    <h1 class="h3 mb-3">Elegí tu nombre</h1>
+    <p class="text-body-secondary">Es el nombre con el que vas a aparecer en la tabla de posiciones. No hace falta crear una cuenta.</p>
+
+    <%# novalidate: las validaciones (y sus mensajes en castellano) salen del servidor. %>
+    <%= form_with model: @player, url: players_path, html: { novalidate: true }, data: { controller: "suggestion" } do |form| %>
+      <% name_errors = @player.errors[:name] %>
+      <div class="mb-3">
+        <%= form.label :name, "Nombre", class: "form-label" %>
+        <%= form.text_field :name,
+              class: [ "form-control", ("is-invalid" if name_errors.any?) ],
+              maxlength: 20, autocomplete: "off", autofocus: true,
+              aria: { invalid: (true if name_errors.any?),
+                      describedby: [ ("name-error" if name_errors.any?), "name-help" ].compact.join(" ") },
+              data: { suggestion_target: "input" } %>
+        <% if name_errors.any? %>
+          <div id="name-error" class="invalid-feedback"><%= safe_join(name_errors, tag.br) %></div>
+        <% end %>
+        <div id="name-help" class="form-text">Entre 3 y 20 caracteres.</div>
+      </div>
+
+      <% if @suggestion %>
+        <p class="mb-3" id="name-suggestion">
+          ¿Probás con <strong><%= @suggestion %></strong>?
+          <button type="button" class="btn btn-link p-0 align-baseline"
+                  data-action="suggestion#use" data-suggestion-name-param="<%= @suggestion %>">Usar este nombre</button>
+        </p>
+      <% end %>
+
+      <div class="d-grid d-sm-block">
+        <%= form.submit "Empezar a jugar", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
