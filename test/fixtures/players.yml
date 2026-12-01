@@ -1,0 +1,6 @@
+# Los fixtures no corren normalizes ni callbacks: name_key va explícito.
+# El token en crudo de cada jugador está en PlayerTestHelper::TOKENS.
+pedrito:
+  name: Pedrito
+  name_key: pedrito
+  token_digest: <%= Digest::SHA256.hexdigest("token-de-pedrito") %>
