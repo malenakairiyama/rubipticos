@@ -16,6 +16,9 @@ Rails.application.routes.draw do
 
   get "como-se-juega", to: "pages#how_to_play", as: :how_to_play
 
+  get "elegir-nombre", to: "players#new", as: :new_player
+  post "elegir-nombre", to: "players#create", as: :players
+
   namespace :admin do
     root "home#index"
   end
