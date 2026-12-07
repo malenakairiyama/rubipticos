@@ -1,9 +1,9 @@
 # Diseño de base de datos — Juego de crípticos (TFI 2026)
  
 - **Versión:** 1.0 — 19/11/2026
-- **Estado:** diseño aprobado con ajustes. Las migraciones están pendientes.
+- **Estado:** diseño aprobado con ajustes.
 - **Stack:** Rails 8.1+, SQLite, Hotwire. Lógica en `app/services`. TZ `America/Argentina/Buenos_Aires`.
-- **Alcance:** grupo de 3 integrantes. **No** se implementa el críptico del día ni el módulo de estadísticas del backend.
+
 ---
  
 ## 0. Decisiones tomadas
@@ -290,7 +290,6 @@ Revisados `cryptics.json` (versión `2026-11-17.1`, 42 crípticos) y `cryptics_w
 ## 6. Pendientes
  
 - [ ] Confirmar con la cátedra el supuesto D7 (origen = `author`).
-- [ ] Aprobar el diseño de migraciones: orden, nombres y `CHECK`s exactos.
 - [ ] Diseño del servicio `CrypticSynchronizer` (fases, informe, casos del §5).
 - [ ] Diseño del servicio de puntaje y racha.
  
